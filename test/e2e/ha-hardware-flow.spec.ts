@@ -170,6 +170,7 @@ test.describe("Home Assistant hardware flow", () => {
         vendor: "mmcblk0",
         model: null,
         serial: null,
+        serial_unique: false,
       });
     });
     const shot = (step: string) => flowScreenshot(page, "ha-yellow-cm5", step);

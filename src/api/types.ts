@@ -35,6 +35,47 @@ vendor: string | null,
  */
 serial: string | null, };
 
+export type ListedDrive = {
+/**
+ * No other attached drive reports this drive's serial, counting those
+ * the list leaves out, such as read-only, offline or system disks, and
+ * none could be its twin with a serial not read yet. Only then may a
+ * write follow the drive to another path.
+ */
+serial_unique: boolean,
+/**
+ * Unique identifier (e.g., "/dev/sda" on Linux, "disk2" on macOS)
+ */
+id: string,
+/**
+ * Human-readable name
+ */
+name: string,
+/**
+ * Size in bytes
+ */
+size: number,
+/**
+ * Device type
+ */
+device_type: DeviceType,
+/**
+ * Whether this is a removable device
+ */
+removable: boolean,
+/**
+ * Model name if available
+ */
+model: string | null,
+/**
+ * Vendor name if available
+ */
+vendor: string | null,
+/**
+ * Hardware serial, when reported by the device (not a filesystem UUID).
+ */
+serial: string | null, };
+
 export type DeviceType = "sd_card" | "usb_drive" | "ssd" | "hdd" | "nvme" | "unknown";
 
 export type FlashProgress = {

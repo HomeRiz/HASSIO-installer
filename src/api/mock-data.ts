@@ -1,9 +1,9 @@
-import type { BlockDevice, DeviceManifest, HaosRelease } from "./types.js";
+import type { DeviceManifest, HaosRelease, ListedDrive } from "./types.js";
 
 /**
  * Mock block devices for testing
  */
-export const MOCK_BLOCK_DEVICES: BlockDevice[] = [
+export const MOCK_BLOCK_DEVICES: ListedDrive[] = [
   {
     id: "mock-sd-card-32gb",
     name: "SD Card 32GB",
@@ -13,6 +13,7 @@ export const MOCK_BLOCK_DEVICES: BlockDevice[] = [
     model: "SanDisk Ultra",
     vendor: "SanDisk",
     serial: "MOCK-SD-32",
+    serial_unique: true,
   },
   {
     id: "mock-sd-card-64gb",
@@ -23,6 +24,7 @@ export const MOCK_BLOCK_DEVICES: BlockDevice[] = [
     model: "Samsung EVO Plus",
     vendor: "Samsung",
     serial: null,
+    serial_unique: false,
   },
   {
     id: "mock-usb-drive-128gb",
@@ -33,6 +35,7 @@ export const MOCK_BLOCK_DEVICES: BlockDevice[] = [
     model: "USB Flash Drive",
     vendor: "Kingston",
     serial: "MOCK-USB-128",
+    serial_unique: true,
   },
 ];
 

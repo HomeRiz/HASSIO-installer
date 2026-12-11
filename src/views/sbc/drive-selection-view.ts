@@ -21,6 +21,7 @@ import {
   relaunchAsAdmin,
   type BlockDevice,
   type HaosConfig,
+  type ListedDrive,
 } from "../../api/index.js";
 import { formatBytes } from "../../utils/format.js";
 import { wizardState } from "../../state/wizard-state.js";
@@ -128,9 +129,7 @@ export class DriveSelectionView extends LitElement {
   ];
 
   @state()
-  private _drives: BlockDevice[] = [];
-  /** Every drive the last scan listed, fixed ones included. */
-  private _attached: BlockDevice[] = [];
+  private _drives: ListedDrive[] = [];
 
   @state()
   private _loading = true;
@@ -179,20 +178,18 @@ export class DriveSelectionView extends LitElement {
       wizardState.setSelection("driveScanReady", false);
     }
 
-    let attached: BlockDevice[];
-    let drives: BlockDevice[];
+    let drives: ListedDrive[];
     let error: InstallerError | null = null;
     let scanError: unknown;
     try {
-      attached = await listBlockDevices();
-      drives = attached.filter((drive) => drive.removable);
+      // Whether a serial is unique already counts the drives left out here
+      drives = (await listBlockDevices()).filter((drive) => drive.removable);
     } catch (err) {
       scanError = err;
       error = installerError(
         err,
         localize("views.sbc.drive_selection_view.failed_to_load_drives")
       );
-      attached = [];
       drives = [];
     }
 
@@ -204,7 +201,6 @@ export class DriveSelectionView extends LitElement {
 
     const explained = this._noUsableDrive();
     this._drives = drives;
-    this._attached = attached;
     this._error = error;
     if (error) recordFailure("flash", scanError);
     this._loading = false;
@@ -303,7 +299,7 @@ export class DriveSelectionView extends LitElement {
     );
     if (kept) {
       // A twin plugged in since it was selected makes the serial shared
-      distrustSharedSerial(selection, kept, this._attached);
+      distrustSharedSerial(selection, kept);
       this._selectedDriveId = selection.id;
       this._selectionLost = false;
       return;
@@ -620,10 +616,10 @@ export class DriveSelectionView extends LitElement {
     }
   }
 
-  private _onSelectDrive(drive: BlockDevice) {
+  private _onSelectDrive(drive: ListedDrive) {
     this._selectedDriveId = drive.id;
     this._selectionLost = false;
-    storeDriveSelection(drive, this._attached);
+    storeDriveSelection(drive);
   }
 }
 
